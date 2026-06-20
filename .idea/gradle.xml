@@ -33,6 +33,10 @@
             <option value="$PROJECT_DIR$/feature/forecast/data" />
             <option value="$PROJECT_DIR$/feature/forecast/domain" />
             <option value="$PROJECT_DIR$/feature/forecast/presentation" />
+            <option value="$PROJECT_DIR$/feature/search" />
+            <option value="$PROJECT_DIR$/feature/search/data" />
+            <option value="$PROJECT_DIR$/feature/search/domain" />
+            <option value="$PROJECT_DIR$/feature/search/presentation" />
           </set>
         </option>
       </GradleProjectSettings>
