@@ -1,7 +1,10 @@
 package com.sporty.openweather.feature.search.presentation
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sporty.openweather.feature.search.domain.model.SearchError
+import com.sporty.openweather.feature.search.domain.model.SearchException
 import com.sporty.openweather.feature.search.domain.usecase.SearchPlacesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -55,9 +58,8 @@ class SearchViewModel @Inject constructor(
                     _state.update { it.copy(isLoading = true, error = null) }
                     emit(searchPlaces(query))
                 }.catch { e ->
-                    _state.update {
-                        it.copy(isLoading = false, error = e.message ?: "Something went wrong")
-                    }
+                    val error = (e as? SearchException)?.error ?: SearchError.Unknown(e.message ?: "")
+                    _state.update { it.copy(isLoading = false, error = error.toMessageRes()) }
                 }
             }
             .onEach { results ->
@@ -76,4 +78,12 @@ class SearchViewModel @Inject constructor(
         val DEBOUNCE = 300.milliseconds
         const val MIN_QUERY_LENGTH = 2
     }
+}
+
+/** The only place a [SearchError] becomes a (localizable) message; raw API text is never shown. */
+@StringRes
+private fun SearchError.toMessageRes(): Int = when (this) {
+    SearchError.Network -> R.string.search_error_network
+    SearchError.Server -> R.string.search_error_server
+    is SearchError.Unknown -> R.string.search_error_generic
 }

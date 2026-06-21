@@ -1,5 +1,7 @@
 package com.sporty.openweather.feature.forecast.data.api
 
+import com.slack.eithernet.ApiResult
+import com.sporty.openweather.core.network.ApiErrorBody
 import com.sporty.openweather.feature.forecast.data.dto.DailyForecastDto
 import com.sporty.openweather.feature.forecast.data.dto.WeatherDto
 import retrofit2.http.GET
@@ -11,7 +13,7 @@ interface WeatherApi {
         @Query("lat") lat: Double,
         @Query("lon") lon: Double,
         @Query("units") units: String = "metric",
-    ): WeatherDto
+    ): ApiResult<WeatherDto, ApiErrorBody>
 
     @GET("data/2.5/forecast/daily")
     suspend fun getDailyForecast(
@@ -19,5 +21,5 @@ interface WeatherApi {
         @Query("lon") lon: Double,
         @Query("cnt") count: Int = 7,
         @Query("units") units: String = "metric",
-    ): DailyForecastDto
+    ): ApiResult<DailyForecastDto, ApiErrorBody>
 }

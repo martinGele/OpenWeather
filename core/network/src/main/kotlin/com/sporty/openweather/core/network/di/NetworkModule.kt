@@ -1,5 +1,7 @@
 package com.sporty.openweather.core.network.di
 
+import com.slack.eithernet.integration.retrofit.ApiResultCallAdapterFactory
+import com.slack.eithernet.integration.retrofit.ApiResultConverterFactory
 import com.sporty.openweather.core.network.BaseUrl
 import dagger.Module
 import dagger.Provides
@@ -43,6 +45,8 @@ object NetworkModule {
     ): Retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
         .client(client)
+        .addConverterFactory(ApiResultConverterFactory)
+        .addCallAdapterFactory(ApiResultCallAdapterFactory)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 }

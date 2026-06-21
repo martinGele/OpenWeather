@@ -1,11 +1,12 @@
 package com.sporty.openweather.feature.search.presentation
 
+import androidx.annotation.StringRes
 import com.sporty.openweather.feature.search.domain.model.Place
 
 data class SearchState(
     val isLoading: Boolean = false,
     val results: List<Place> = emptyList(),
-    val error: String? = null,
+    @StringRes val error: Int? = null,
 )
 
 sealed interface SearchIntent {

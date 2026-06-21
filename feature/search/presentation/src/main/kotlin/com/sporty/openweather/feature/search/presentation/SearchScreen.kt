@@ -26,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sporty.openweather.core.ui.components.SearchFieldPill
@@ -110,7 +112,7 @@ fun SearchScreen(
                     )
 
                     state.error != null -> Text(
-                        text = state.error,
+                        text = stringResource(state.error),
                         style = MaterialTheme.typography.bodyMedium,
                         color = ErrorOnSky,
                         modifier = Modifier.padding(top = Spacing.lg),
@@ -158,4 +160,17 @@ private fun PlaceRow(
             color = OnSkyMuted,
         )
     }
+}
+
+
+
+
+@Preview(name= "Search Screen Preview")
+@Composable
+private fun SearchScreenPreview() {
+    SearchScreen(
+        state = SearchState(isLoading = false),
+        onIntent = {},
+        onPlaceSelected = {},
+    )
 }
